@@ -1,8 +1,8 @@
-# VoidCore 0.0.2 (early test version)
+# VoidCore 0.0.3 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.2/VoidCore-Setup.exe)** (191 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.3/VoidCore-Setup.exe)** (191 MB)
 
 ## Start
 
@@ -15,11 +15,28 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 
 ## Graphics cards
 
-- **AMD:** works right away through Vulkan, one card at a time. This is new and was not yet tried on a separate AMD card. There are no
-  temperature readings yet.
-- **NVIDIA (GTX 10 to RTX 50):** open Engines, then Updates, and get "llama.cpp - Stock" once (about 800 MB). It brings NVIDIA's libraries,
-  which VoidCore's own faster engine needs too.
-- **No supported card:** models run on the processor.
+| Cards | What runs them | Tested on |
+|---|---|---|
+| NVIDIA RTX 50 | VoidCore's engine | RTX 5070 Ti |
+| NVIDIA RTX 40, RTX 30, RTX 20, GTX 16, GTX 10 | VoidCore's engine | Not yet |
+| NVIDIA Tesla V100 | VoidCore's engine | V100 |
+| NVIDIA Titan V, Tesla T4, P40, P4 | VoidCore's engine | Not yet |
+| AMD | llama.cpp through Vulkan | RX 9070 XT |
+| Intel, or no supported card | The processor | Ryzen 7 9800X3D |
+
+- **NVIDIA:** open Engines, then Updates, and get "llama.cpp - Stock" once (about 800 MB). It brings NVIDIA's libraries, which VoidCore's
+  engine needs too. The driver has to be 528 or newer. Several cards can work together.
+- **AMD:** works right away, one card at a time. VoidCore's own speedups are made for NVIDIA and stay off, and there are no temperature
+  readings yet. If a PC has both brands, only the NVIDIA cards are used.
+- VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it.
+- If you run VoidCore on a card that is not tested yet, please open an issue and say how it went.
+
+## Use it in other apps
+
+- **Connect** gives coding tools and chat apps on your PC a local address for the model you loaded. Only your PC can reach it.
+- One switch sets up OpenCode, and turning it off puts its settings back.
+- A model can answer 1, 2 or 4 requests at the same time.
+- Models that can see take pictures, in the chat and through Connect. They need an extra vision file, which VoidCore finds for you.
 
 ## Good to know
 
@@ -28,6 +45,8 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 - Once a day VoidCore looks on GitHub for new versions. You install one with a click under Engines, Updates. Nothing installs
   by itself, and you can turn the check off in Settings. Version 0.0.1 cannot do this yet: run the new installer once.
 - VoidCore goes online to find and download models, drafts, pictures and engine updates. Your chats stay on your PC.
+- If the window ever closes or flickers while an overlay tool such as RivaTuner runs, exclude `VoidCore.exe` and `msedgewebview2.exe`
+  there.
 - If something fails, the file `%LOCALAPPDATA%\VoidCore\engine.log` usually says why. It can contain names of folders on your PC.
 
 Third-party licenses are in the `licenses` folder of the installed app.

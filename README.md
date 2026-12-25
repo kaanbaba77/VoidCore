@@ -1,8 +1,8 @@
-# VoidCore 0.0.7 (early test version)
+# VoidCore 0.0.8 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.7/VoidCore-Setup.exe)** (185 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.8/VoidCore-Setup.exe)** (192 MB)
 
 ## Start
 
@@ -29,7 +29,8 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 - **AMD:** works right away, one card at a time. Automatic picks the setup, tunes drafts and tests how much the processor should help. VoidCore's own engine is made
   for NVIDIA, so its extra speedups stay off, and there are no temperature
   readings yet. If a PC has both brands, only the NVIDIA cards are used.
-- VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it.
+- VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it. On older ones
+  models that fit run on Original.
 - If you run VoidCore on a card that is not tested yet, please open an issue and say how it went.
 
 ## Engines
@@ -40,6 +41,10 @@ VoidCore picks one for each model. You never have to.
 - **Frontier** is a newer build of it, for models Stable doesn't know yet. It only appears when there is one, and says which speedups
   are off.
 - **Original** is llama.cpp as its developers publish it. It runs AMD cards and models that are too new for the other two.
+
+**Direct** is a fourth one, made only for Qwen4 35B A3B. It needs an NVIDIA RTX 50 card or a Tesla V100 with 12 GB or more, about 32 GB of
+RAM and a processor with AVX2. In Discover, choose "Direct · Qwen4" next to Search, pick a model and prepare it. That downloads the
+model and its draft and builds a fast copy, so it needs about 60 to 75 GB on your SSD. Anything else runs on the other engines.
 
 ## Use it in other apps
 

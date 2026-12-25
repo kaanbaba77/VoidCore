@@ -1,8 +1,8 @@
-# VoidCore 0.0.4 (early test version)
+# VoidCore 0.0.5 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.4/VoidCore-Setup.exe)** (191 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.5/VoidCore-Setup.exe)** (191 MB)
 
 ## Start
 
@@ -26,7 +26,8 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 
 - **NVIDIA:** open Engines, then Updates, and get "llama.cpp - Stock" once (about 800 MB). It brings NVIDIA's libraries, which VoidCore's
   engine needs too. The driver has to be 528 or newer. Several cards can work together.
-- **AMD:** works right away, one card at a time. VoidCore's own speedups are made for NVIDIA and stay off, and there are no temperature
+- **AMD:** works right away, one card at a time. Automatic picks the setup and tunes drafts there too. VoidCore's own engine is made
+  for NVIDIA, so its extra speedups stay off, and there are no temperature
   readings yet. If a PC has both brands, only the NVIDIA cards are used.
 - VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it.
 - If you run VoidCore on a card that is not tested yet, please open an issue and say how it went.

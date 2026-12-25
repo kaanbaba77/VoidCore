@@ -1,8 +1,8 @@
-# VoidCore 0.0.6 (early test version)
+# VoidCore 0.0.7 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.6/VoidCore-Setup.exe)** (191 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.7/VoidCore-Setup.exe)** (185 MB)
 
 ## Start
 
@@ -24,13 +24,22 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 | AMD | llama.cpp through Vulkan | RX 9070 XT |
 | Intel, or no supported card | The processor | Ryzen 7 9800X3D |
 
-- **NVIDIA:** open Engines, then Updates, and get "llama.cpp - Stock" once (about 800 MB). It brings NVIDIA's libraries, which VoidCore's
+- **NVIDIA:** open Engines, then Updates, and click Update once to get the original llama.cpp (about 800 MB). It brings NVIDIA's libraries, which VoidCore's
   engine needs too. The driver has to be 528 or newer. Several cards can work together.
 - **AMD:** works right away, one card at a time. Automatic picks the setup, tunes drafts and tests how much the processor should help. VoidCore's own engine is made
   for NVIDIA, so its extra speedups stay off, and there are no temperature
   readings yet. If a PC has both brands, only the NVIDIA cards are used.
 - VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it.
 - If you run VoidCore on a card that is not tested yet, please open an issue and say how it went.
+
+## Engines
+
+VoidCore picks one for each model. You never have to.
+
+- **Stable** is VoidCore's own engine with all its speedups. It comes with VoidCore and changes only when VoidCore is updated.
+- **Frontier** is a newer build of it, for models Stable doesn't know yet. It only appears when there is one, and says which speedups
+  are off.
+- **Original** is llama.cpp as its developers publish it. It runs AMD cards and models that are too new for the other two.
 
 ## Use it in other apps
 
@@ -43,7 +52,8 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 
 - Models and settings are kept in `%LOCALAPPDATA%\VoidCore`. To remove VoidCore, use Settings, Apps in
   Windows. Your models stay until you delete that folder.
-- Once a day VoidCore looks on GitHub for new versions. You install one with a click under Engines, Updates. Nothing installs
+- Once a day VoidCore looks on GitHub for new versions. A notice on the Models page tells you, and one Update button installs
+  everything new. Nothing installs
   by itself, and you can turn the check off in Settings. Version 0.0.1 cannot do this yet: run the new installer once.
 - VoidCore goes online to find and download models, drafts, pictures and engine updates. Your chats stay on your PC.
 - If the window ever closes or flickers while an overlay tool such as RivaTuner runs, exclude `VoidCore.exe` and `msedgewebview2.exe`

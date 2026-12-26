@@ -1,8 +1,8 @@
-# VoidCore 0.0.10 (early test version)
+# VoidCore 0.0.11 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.10/VoidCore-Setup.exe)** (192 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.11/VoidCore-Setup.exe)** (192 MB)
 
 ## Start
 

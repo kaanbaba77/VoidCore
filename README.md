@@ -1,15 +1,16 @@
-# VoidCore 0.0.9 (early test version)
+# VoidCore 0.0.10 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.9/VoidCore-Setup.exe)** (192 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.10/VoidCore-Setup.exe)** (192 MB)
 
 ## Start
 
 1. Open the downloaded file. It installs VoidCore, puts an icon on your desktop and starts it.
    VoidCore is not signed yet, so Windows may show a blue warning. Click "More info", then "Run anyway".
 2. Click "Find models" and pick one. A thumbs up marks the version that suits your PC.
-3. Click "Load model", then chat.
+3. Click "Load model", then chat. It starts with a safe setup. For more speed, click "Optimize" once: it tests what is fastest on your PC
+   and saves the result.
 
 You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB of free space, plus room for models.
 
@@ -26,7 +27,7 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 
 - **NVIDIA:** open Engines, then Updates, and click Update once to get the original llama.cpp (about 800 MB). It brings NVIDIA's libraries, which VoidCore's
   engine needs too. The driver has to be 528 or newer. Several cards can work together.
-- **AMD:** works right away, one card at a time. Automatic picks the setup, tunes drafts and tests how much the processor should help. VoidCore's own engine is made
+- **AMD:** works right away, one card at a time. Automatic picks the setup. Optimize tunes drafts and tests how much the processor should help. VoidCore's own engine is made
   for NVIDIA, so its extra speedups stay off, and there are no temperature
   readings yet. If a PC has both brands, only the NVIDIA cards are used.
 - VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it. On older ones
@@ -52,6 +53,7 @@ model and its draft and builds a fast copy, so it needs about 60 to 75 GB on you
   memory and reads the rest from the SSD when it is needed. The page says when that will be slow.
 - Other models use all their weights for every word, so they have to fit in graphics memory and RAM.
 - Automatic decides what goes where. To do it yourself, open Placement on the Models page and set a share for each card, RAM and the SSD.
+  On AMD that is not possible for a model that also needs the SSD.
 
 ## Use it in other apps
 

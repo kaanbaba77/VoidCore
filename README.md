@@ -1,8 +1,8 @@
-# VoidCore 0.0.8 (early test version)
+# VoidCore 0.0.9 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.8/VoidCore-Setup.exe)** (192 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.9/VoidCore-Setup.exe)** (192 MB)
 
 ## Start
 
@@ -45,6 +45,13 @@ VoidCore picks one for each model. You never have to.
 **Direct** is a fourth one, made only for Qwen4 35B A3B. It needs an NVIDIA RTX 50 card or a Tesla V100 with 12 GB or more, about 32 GB of
 RAM and a processor with AVX2. In Discover, choose "Direct · Qwen4" next to Search, pick a model and prepare it. That downloads the
 model and its draft and builds a fast copy, so it needs about 60 to 75 GB on your SSD. Anything else runs on the other engines.
+
+## Models larger than your memory
+
+- Models with experts (MoE) can be larger than your graphics memory and RAM together. VoidCore keeps the part that is always in use in
+  memory and reads the rest from the SSD when it is needed. The page says when that will be slow.
+- Other models use all their weights for every word, so they have to fit in graphics memory and RAM.
+- Automatic decides what goes where. To do it yourself, open Placement on the Models page and set a share for each card, RAM and the SSD.
 
 ## Use it in other apps
 

@@ -1,8 +1,8 @@
-# VoidCore 0.0.19 (early test version)
+# VoidCore 0.0.20 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.19/VoidCore-Setup.exe)** (211 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.20/VoidCore-Setup.exe)** (211 MB)
 
 ## Start
 
@@ -22,21 +22,26 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 | NVIDIA RTX 40, RTX 30, RTX 20, GTX 16, GTX 10 | VoidCore's engine | Not yet |
 | NVIDIA Tesla V100 | VoidCore's engine | V100 |
 | NVIDIA Titan V, Tesla T4, P40, P4 | VoidCore's engine | Not yet |
-| AMD | VoidCore's engine through Vulkan | Not yet. An older version ran on an RX 9070 XT |
+| AMD | VoidCore's engine through Vulkan | Ryzen 7 9800X3D integrated graphics with SmolLM2 135M. Discrete Radeon testing is still needed |
 | Intel, or no supported card | The processor | Ryzen 7 9800X3D |
 
 - **NVIDIA:** open Engines, then Updates, and click Update once to get the original llama.cpp (about 800 MB). It brings NVIDIA's libraries, which VoidCore's
   engine needs too. The driver has to be 528 or newer. Several cards can work together.
-- **AMD:** works right away, one card at a time. Automatic picks the setup. Optimize tunes drafts and tests how much the processor should help.
+- **AMD** uses the included Vulkan engine. On PCs with both AMD and NVIDIA, unload the model and choose **Hardware → GPU backend → AMD Vulkan** to switch for this session.
   VoidCore's engine for AMD has fewer speedups than the one for NVIDIA, and there are no temperature readings yet. A recent driver
-  matters: Adrenalin 26.10.1 or newer for RX 7000 and 9000. If a PC has both brands, only the NVIDIA cards are used.
+  matters: Adrenalin 26.10.1 or newer for RX 7000 and 9000. AMD and NVIDIA GPUs cannot run one model together.
 - VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it. On older ones
   models that fit run on Original.
 - If you run VoidCore on a card that is not tested yet, please open an issue and say how it went.
 
+## Benchmark and Chat
+
+- In **Models**, choose an unloaded GGUF and click **Benchmark**. Compare three fixed prompts against Original and check load time, time to first token, generation speed and memory. **Copy report** includes hardware and timings, without chat text or file paths.
+- Use the document button in **Chat** or drop in UTF-8 text, code, logs, CSV or JSON. The limit is six files and 256 KiB combined per message. Attachments are read-only and use model context. Saved history omits file contents, though answers can quote them.
+
 ## Running a large model with limited memory
 
-On a small NVIDIA GPU, start with **Automatic**, one request, 4K context and **No draft**. Keep the model on a local SSD. **Mapped experts** can run expert weights on the CPU while the GPU handles attention. The adaptive expert cache supports compatible GGUF mixture-of-experts models on a single NVIDIA GPU with an AVX2 processor and the Original b13712 CUDA runtime. Other configurations keep their existing loading options.
+On a small NVIDIA GPU, start with **Automatic**, one request, 4K context and **No draft**. Keep the model on a local SSD. **Mapped experts** can run expert weights on the CPU while the GPU handles attention. The adaptive expert cache supports compatible GGUF mixture-of-experts models with an AVX2 processor and a matching engine, either Original b13712 on a single NVIDIA GPU or compatible AMD Stable setups. Other configurations keep their existing loading options.
 
 Use **Full plan** on Models to inspect the cache limit and storage sample. The first speed estimate is approximate. **Hardware → Memory budgets** lets you leave RAM or VRAM free for other apps.
 

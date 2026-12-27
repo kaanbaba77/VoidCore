@@ -1,8 +1,8 @@
-# VoidCore 0.0.13 (early test version)
+# VoidCore 0.0.19 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.13/VoidCore-Setup.exe)** (209 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.19/VoidCore-Setup.exe)** (211 MB)
 
 ## Start
 
@@ -33,6 +33,12 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 - VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it. On older ones
   models that fit run on Original.
 - If you run VoidCore on a card that is not tested yet, please open an issue and say how it went.
+
+## Running a large model with limited memory
+
+On a small NVIDIA GPU, start with **Automatic**, one request, 4K context and **No draft**. Keep the model on a local SSD. **Mapped experts** can run expert weights on the CPU while the GPU handles attention. The adaptive expert cache supports compatible GGUF mixture-of-experts models on a single NVIDIA GPU with an AVX2 processor and the Original b13712 CUDA runtime. Other configurations keep their existing loading options.
+
+Use **Full plan** on Models to inspect the cache limit and storage sample. The first speed estimate is approximate. **Hardware → Memory budgets** lets you leave RAM or VRAM free for other apps.
 
 ## Engines
 
@@ -71,6 +77,7 @@ model and its draft and builds a fast copy, so it needs about 60 to 75 GB on you
 - VoidCore goes online to find and download models, drafts, pictures and engine updates. Your chats stay on your PC.
 - If the window ever closes or flickers while an overlay tool such as RivaTuner runs, exclude `VoidCore.exe` and `msedgewebview2.exe`
   there.
-- If something fails, the engine log usually says why. Open it under Settings, Engine log, or press Open log when a model does not load. It can contain names of folders on your PC.
+- Under **Settings → Session history**, expand a session and choose **Copy report**. The most recent 40 summaries share up to 128 KiB. Reports include model names and hardware details and exclude prompts and replies. You can pause recording or clear the summaries.
+- If a configuration is blocked before launch, use **Save report** on Models. Review raw engine logs for personal file paths before sharing.
 
 Third-party licenses are in the `licenses` folder of the installed app.

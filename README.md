@@ -1,16 +1,15 @@
-# VoidCore 0.0.20 (early test version)
+# VoidCore 0.0.21 (early test version)
 
 Runs language models on your own Windows PC and works out the fastest way to do it.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.20/VoidCore-Setup.exe)** (211 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.21/VoidCore-Setup.exe)** (211 MB)
 
 ## Start
 
 1. Open the downloaded file. It installs VoidCore, puts an icon on your desktop and starts it.
    VoidCore is not signed yet, so Windows may show a blue warning. Click "More info", then "Run anyway".
 2. Click "Find models" and pick one. A thumbs up marks the version that suits your PC.
-3. Click "Load model", then chat. It starts with a safe setup. For more speed, click "Optimize" once: it tests what is fastest on your PC
-   and saves the result.
+3. Click **Load model**, then chat. Use **Optimize** for a quick check or **Deep test** to compare more placements, drafts and kernels. A deeper search can find faster generation.
 
 You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB of free space, plus room for models.
 
@@ -34,10 +33,18 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
   models that fit run on Original.
 - If you run VoidCore on a card that is not tested yet, please open an issue and say how it went.
 
+## Faster loading
+
+- **Automatic** rechecks the available memory and can reuse a matching launch plan.
+- **Prepare** builds an optional compressed output layer in the background for eligible models. You can set a disk budget or cancel preparation and load the original weights.
+- After a failed GGUF launch, **Safe load** tries Original with 2K context, FP16 cache and no draft. Your saved settings stay unchanged.
+
 ## Benchmark and Chat
 
-- In **Models**, choose an unloaded GGUF and click **Benchmark**. Compare three fixed prompts against Original and check load time, time to first token, generation speed and memory. **Copy report** includes hardware and timings, without chat text or file paths.
+- In **Models**, choose an unloaded GGUF and click **Benchmark**. Compare three fixed prompts against Original. Choose standard, long prompt or sustained generation and optionally measure reload time. **Copy report** includes hardware and timings, without chat text or file paths.
 - Use the document button in **Chat** or drop in UTF-8 text, code, logs, CSV or JSON. The limit is six files and 256 KiB combined per message. Attachments are read-only and use model context. Saved history omits file contents, though answers can quote them.
+- **Find passages** lets you review relevant excerpts from text attachments before sending them. Add a compatible local embedding GGUF with pooling metadata, up to 512 MiB. Search compares CPU and integrated Radeon speeds when available and can run alongside CUDA inference.
+- **Disk prompt cache** is experimental and off by default. It can save up to 1 GiB of unencrypted prompt data, including attachments and connected app requests. Clearing chats leaves the cache intact. Unload the model and use **Settings → Stored prompt data → Clear cache** to remove it.
 
 ## Running a large model with limited memory
 

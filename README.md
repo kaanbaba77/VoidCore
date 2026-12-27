@@ -1,8 +1,8 @@
-# VoidCore 0.0.28 (early test version)
+# VoidCore 0.0.30 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.28/VoidCore-Setup.exe)** (267 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.30/VoidCore-Setup.exe)** (323 MB)
 
 ## Start
 
@@ -13,7 +13,13 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB of free space, plus room for models.
 
-## New since 0.0.21
+## New in 0.0.30
+
+- **Deep test for low-memory PCs** compares four ways to run eligible mapped models. Choose **Automatic** in Models and click **Deep test** next to **Mapped experts**. VoidCore measures prompt processing and generation, then saves a choice for the current model and hardware. Open **Why this setup?** to see all four results.
+- **Hardware** shows RAM-to-GPU speed, cache activity and transfer decisions for each supported CUDA Live experts device.
+- **Session history** includes CPU threads, prompt lookup and storage settings for mapped models.
+
+## Workspace
 
 **Workspace** gives you a local coding assistant with a project checklist, staged edits, test results and page previews. Load a compatible model, open a trusted folder, then choose Chat, Plan or Agent. Built-in works without OpenCode. Some specialized engines support ordinary chat only.
 
@@ -59,6 +65,8 @@ You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB
 ## Running a large model with limited memory
 
 On a small NVIDIA GPU, start with **Automatic**, one request, 4K context and **No draft**. Keep the model on a local SSD. **Mapped experts** can run expert weights on the CPU while the GPU handles attention. The adaptive expert cache supports compatible GGUF mixture-of-experts models with an AVX2 processor and a matching engine, either Original b13712 on a single NVIDIA GPU or compatible AMD Stable setups. Other configurations keep their existing loading options.
+
+Deep test compares the adaptive cache with a smaller cache, Windows file caching and a wider SSD read queue. It also checks thread counts and, when supported, spare GPU memory and short prompt lookup. This can take several model reloads. Ordinary loads reuse the saved result when it still applies. Speed depends on available RAM, CPU and storage. A separate draft model stays off for mapped experts.
 
 Use **Full plan** on Models to inspect the cache limit and storage sample. The first speed estimate is approximate. **Hardware → Memory budgets** lets you leave RAM or VRAM free for other apps.
 

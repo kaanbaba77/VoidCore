@@ -1,17 +1,27 @@
-# VoidCore 0.0.21 (early test version)
+# VoidCore 0.0.28 (early test version)
 
-Runs language models on your own Windows PC and works out the fastest way to do it.
+Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.21/VoidCore-Setup.exe)** (211 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.28/VoidCore-Setup.exe)** (267 MB)
 
 ## Start
 
 1. Open the downloaded file. It installs VoidCore, puts an icon on your desktop and starts it.
-   VoidCore is not signed yet, so Windows may show a blue warning. Click "More info", then "Run anyway".
+   This Windows preview is unsigned. Verify the SHA-256 on the release page before running the installer.
 2. Click "Find models" and pick one. A thumbs up marks the version that suits your PC.
 3. Click **Load model**, then chat. Use **Optimize** for a quick check or **Deep test** to compare more placements, drafts and kernels. A deeper search can find faster generation.
 
 You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB of free space, plus room for models.
+
+## New since 0.0.21
+
+**Workspace** gives you a local coding assistant with a project checklist, staged edits, test results and page previews. Load a compatible model, open a trusted folder, then choose Chat, Plan or Agent. Built-in works without OpenCode. Some specialized engines support ordinary chat only.
+
+- **Ask** is the default. In Agent mode, click Ask and choose **Enable Auto** to run supported tests and local HTML previews without repeated prompts. Built-in and managed OpenCode edits still require review.
+- **Verify** is separate. Turn it on to check staged changes and attempt repairs. The agent can test Python and JavaScript and interact with a local HTML page. Use **Load with vision** for screenshot input if a matching projector is available.
+- **OpenCode** lets you choose Desktop, Native or Managed. Desktop keeps your browser and account profile. Native uses an installed CLI and works directly on disk. Managed uses a separate runtime with changes staged for review.
+- **Native Auto** requires separate confirmation after you trust a folder. Commands can run with your Windows account and affect files outside that project. Review permission settings before using it. Other requests still prompt. Leaving Native mode clears Native Auto. Closing the folder or quitting VoidCore clears both Auto choices.
+- **Memory planning** accounts for separate draft buffers. Compatible Live experts sessions can resize their CUDA expert cache while running. Check Hardware for the current placement and free VRAM.
 
 ## Graphics cards
 
@@ -76,7 +86,7 @@ model and its draft and builds a fast copy, so it needs about 60 to 75 GB on you
 ## Use it in other apps
 
 - **Connect** gives coding tools and chat apps on your PC a local address for the model you loaded. Only your PC can reach it.
-- One switch sets up OpenCode, and turning it off puts its settings back.
+- **Connection setup** can add VoidCore to OpenCode while keeping your default model and title provider. Use **Browser & sign-in** for help with the Desktop profile.
 - A model can answer 1, 2 or 4 requests at the same time.
 - Models that can see take pictures, in the chat and through Connect. They need an extra vision file, which VoidCore finds for you.
 
@@ -86,10 +96,10 @@ model and its draft and builds a fast copy, so it needs about 60 to 75 GB on you
   Windows. Your models stay until you delete that folder.
 - Once a day VoidCore looks on GitHub for new versions. A notice on the Models page tells you, and one Update button installs everything new. Nothing installs
   by itself, and you can turn the check off in Settings.
-- VoidCore goes online to find and download models, drafts, pictures and engine updates. Your chats stay on your PC.
+- VoidCore goes online for model and software downloads and updates. Built-in inference runs locally. Connected applications, external providers and commands can send data off your PC according to their settings.
 - If the window ever closes or flickers while an overlay tool such as RivaTuner runs, exclude `VoidCore.exe` and `msedgewebview2.exe`
   there.
 - Under **Settings → Session history**, expand a session and choose **Copy report**. The most recent 40 summaries share up to 128 KiB. Reports include model names and hardware details and exclude prompts and replies. You can pause recording or clear the summaries.
 - If a configuration is blocked before launch, use **Save report** on Models. Review raw engine logs for personal file paths before sharing.
 
-Third-party licenses are in the `licenses` folder of the installed app.
+See the installed licenses folder and the Three.js notices in app/out/browser-libs.

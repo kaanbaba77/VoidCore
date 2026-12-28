@@ -1,19 +1,26 @@
-# VoidCore 0.0.30 (early test version)
+# VoidCore 0.0.43 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/download/v0.0.30/VoidCore-Setup.exe)** (323 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (852 MB)
 
 ## Start
 
-1. Open the downloaded file. It installs VoidCore, puts an icon on your desktop and starts it.
-   This Windows preview is unsigned. Verify the SHA-256 on the release page before running the installer.
+1. This Windows preview is unsigned. Check the SHA-256 on the [release page](https://github.com/kaanbaba77/VoidCore/releases/latest) before running the installer. Open it to install and start VoidCore.
+   On a new NVIDIA install, open **Engines → Updates** and get **llama.cpp · Original** once for the NVIDIA runtime libraries.
 2. Click "Find models" and pick one. A thumbs up marks the version that suits your PC.
 3. Click **Load model**, then chat. Use **Optimize** for a quick check or **Deep test** to compare more placements, drafts and kernels. A deeper search can find faster generation.
 
-You need Windows 10 or 11 (64-bit), a recent graphics driver and at least 1.5 GB of free space, plus room for models.
+You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.30
+## New since 0.0.30
+
+- **Models** can convert supported expert models to standalone VLX4 and restore their original GGUF files. Keep older compact pairs together. Check the conversion before removing originals.
+- **Automatic** can select improved expert streaming, low-memory CPU kernels and RAM-to-GPU transfers based on your hardware and model.
+- **Compare speeds** can test compatible drafts. CUDA verification now accelerates eligible temperature sampling. Unsupported settings keep their usual path.
+- The installer includes the tested Stable engine. Frontier remains separate.
+
+## Low-memory setups
 
 - **Deep test for low-memory PCs** compares four ways to run eligible mapped models. Choose **Automatic** in Models and click **Deep test** next to **Mapped experts**. VoidCore measures prompt processing and generation, then saves a choice for the current model and hardware. Open **Why this setup?** to see all four results.
 - **Hardware** shows RAM-to-GPU speed, cache activity and transfer decisions for each supported CUDA Live experts device.

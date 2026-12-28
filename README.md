@@ -1,8 +1,8 @@
-# VoidCore 0.0.43 (early test version)
+# VoidCore 0.0.59 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (852 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (370 MB)
 
 ## Start
 
@@ -13,12 +13,14 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New since 0.0.30
+## New since 0.0.43
 
-- **Models** can convert supported expert models to standalone VLX4 and restore their original GGUF files. Keep older compact pairs together. Check the conversion before removing originals.
-- **Automatic** can select improved expert streaming, low-memory CPU kernels and RAM-to-GPU transfers based on your hardware and model.
-- **Compare speeds** can test compatible drafts. CUDA verification now accelerates eligible temperature sampling. Unsupported settings keep their usual path.
-- The installer includes the tested Stable engine. Frontier remains separate.
+- **Models → How it runs** lets you try **Direct · Dynamic experts** on supported Qwen4 35B and Qwen3.8 Flash Next setups. It tracks expert reuse to decide which weights to keep in VRAM. It requires a matching DFlash2 draft, a VLX1 expert pack and FP16 KV up to 8K.
+- **Automatic** keeps fixed placement when all experts fit across both GPUs. Dynamic placement needs matching replies and a repeatable local advantage in Thorough testing.
+- **Direct · NemoChonk** is an experimental option for the 95B Nano GGUF with a Q8_0 trunk and MXFP4 experts. It supports greedy text on one or two compatible GPUs. Use **Live experts** for MTP. Live experts was faster in our tests.
+- **Session history** shows expert transfers or cache hits for the new workers. **VLX4** conversions let you choose a destination folder.
+
+The new Direct workers target NVIDIA SM70 and SM120. Other configurations can keep using the existing engines. On a new NVIDIA install, get **llama.cpp · Original** once from **Engines → Updates** for the runtime libraries.
 
 ## Low-memory setups
 

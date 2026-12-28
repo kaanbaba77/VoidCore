@@ -1,8 +1,8 @@
-# VoidCore 0.0.59 (early test version)
+# VoidCore 0.0.61 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (370 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (373 MB)
 
 ## Start
 
@@ -13,14 +13,24 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New since 0.0.43
+## New since 0.0.59
+
+- **Concurrent dense** lets both GPUs work on the same feed-forward layer during generation. It supports compatible quantized dense GGUF models with separate SwiGLU projections. The full model must fit across two supported CUDA GPUs. Find it under **Models → Advanced → How it runs**.
+- The setup page estimates the extra VRAM required. **Session history** shows how many layers shared work and how much memory the extra weights used.
+- **Direct · Accelerated** now plans layer placement around the matching DFlash2 draft for Muse Glimmer 1.5 30B INT4 Q4_K and can adjust the proposal length between 7 and 15 tokens.
+
+## Choosing a mode
+
+On an RTX 5070 Ti and a 100 W Tesla V100, Automatic was slightly faster than Concurrent dense on our Muse mixed prompts and faster on the longer coding test. Results vary with hardware, context and GPU transfer speed. Different GPU calculations can change the wording of replies.
+
+## Expert models and VLX4
 
 - **Models → How it runs** lets you try **Direct · Dynamic experts** on supported Qwen4 35B and Qwen3.8 Flash Next setups. It tracks expert reuse to decide which weights to keep in VRAM. It requires a matching DFlash2 draft, a VLX1 expert pack and FP16 KV up to 8K.
 - **Automatic** keeps fixed placement when all experts fit across both GPUs. Dynamic placement needs matching replies and a repeatable local advantage in Thorough testing.
 - **Direct · NemoChonk** is an experimental option for the 95B Nano GGUF with a Q8_0 trunk and MXFP4 experts. It supports greedy text on one or two compatible GPUs. Use **Live experts** for MTP. Live experts was faster in our tests.
 - **Session history** shows expert transfers or cache hits for the new workers. **VLX4** conversions let you choose a destination folder.
 
-The new Direct workers target NVIDIA SM70 and SM120. Other configurations can keep using the existing engines. On a new NVIDIA install, get **llama.cpp · Original** once from **Engines → Updates** for the runtime libraries.
+The Direct workers for these expert models target NVIDIA SM70 and SM120. Other configurations can keep using the existing engines.
 
 ## Low-memory setups
 

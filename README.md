@@ -1,4 +1,4 @@
-# VoidCore 0.0.68 (early test version)
+# VoidCore 0.0.69 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
@@ -13,14 +13,13 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.68
+## New in 0.0.69
 
-AMD cards, models that stream from the SSD:
-
-- Fixed: Windows could place part of the graphics memory in normal RAM, which slowed down prompts and replies.
-- GGUF files: long prompts are read in larger blocks. The size depends on free graphics memory, from 6 GB.
-- VLX4 files: the expert cache can use more than the 2 GB that AMD's Windows driver allows in one piece.
-- Tested on a 16 GB NVIDIA card through Vulkan. Not tested on a Radeon card.
+- Fixed: a VLX4 made from a GGUF in several parts could stop the engine while loading.
+- Fixed: a VLX4 of a model whose experts have different sizes could write wrong text. This affected NVIDIA and AMD cards.
+- If VoidCore says that a VLX4 copy was made by an older version, make it again from the GGUF under **File type**.
+- Strata can be installed under **Engines → Add engine**. Added engines and their settings are shown on the model page.
+- Running downloads are shown in a corner of the window.
 
 ## Two GPUs
 

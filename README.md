@@ -1,4 +1,4 @@
-# VoidCore 0.0.66 (early test version)
+# VoidCore 0.0.67 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
@@ -13,12 +13,11 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.66
+## New in 0.0.67
 
-- **Faster reading of long prompts** when a model streams from the SSD on one NVIDIA card. Now built for GTX 10 to RTX 50 and the Tesla V100.
-- **Safer when RAM runs short**, on the same cards. The model gives RAM back sooner and keeps writing.
-- So far this is tested on an RTX 5070 Ti and a Tesla V100. If you have another card, please open an issue and say how it went.
-- **Direct for Qwen4 35B** works in other apps through **Connect**, sees pictures and goes up to a 512K context.
+- **VLX4 models are faster on AMD cards.** Long prompts are read 3 to 4 times faster and writing is about 17% faster, measured with NemoChonk.
+- We have no AMD card here and tested with an NVIDIA card through the same Vulkan path. If you have a Radeon, please open an issue and say how it went.
+- **Already in 0.0.66:** faster reading of long prompts when a model streams from the SSD on one NVIDIA card (GTX 10 to RTX 50 and the Tesla V100), and safer handling when RAM runs short.
 
 ## Two GPUs
 

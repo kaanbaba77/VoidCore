@@ -1,8 +1,8 @@
-# VoidCore 0.0.65 (early test version)
+# VoidCore 0.0.66 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/nvoided/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (488 MB)
+**[Download VoidCore-Setup.exe](https://github.com/nvoided/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (524 MB)
 
 ## Start
 
@@ -13,10 +13,11 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.65
+## New in 0.0.66
 
-- **Faster reading of long prompts** when a model streams from the SSD on one RTX 50 card or a Tesla V100.
+- **Faster reading of long prompts** when a model streams from the SSD on one NVIDIA card. Now built for GTX 10 to RTX 50 and the Tesla V100.
 - **Safer when RAM runs short**, on the same cards. The model gives RAM back sooner and keeps writing.
+- So far this is tested on an RTX 5070 Ti and a Tesla V100. If you have another card, please open an issue and say how it went.
 - **Direct for Qwen4 35B** works in other apps through **Connect**, sees pictures and goes up to a 512K context.
 
 ## Two GPUs

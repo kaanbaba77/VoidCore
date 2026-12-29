@@ -1,4 +1,4 @@
-# VoidCore 0.0.67 (early test version)
+# VoidCore 0.0.68 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
@@ -13,11 +13,14 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.67
+## New in 0.0.68
 
-- **VLX4 models are faster on AMD cards.** Long prompts are read 3 to 4 times faster and writing is about 17% faster, measured with NemoChonk.
-- We have no AMD card here and tested with an NVIDIA card through the same Vulkan path. If you have a Radeon, please open an issue and say how it went.
-- **Already in 0.0.66:** faster reading of long prompts when a model streams from the SSD on one NVIDIA card (GTX 10 to RTX 50 and the Tesla V100), and safer handling when RAM runs short.
+AMD cards, models that stream from the SSD:
+
+- Fixed: Windows could place part of the graphics memory in normal RAM, which slowed down prompts and replies.
+- GGUF files: long prompts are read in larger blocks. The size depends on free graphics memory, from 6 GB.
+- VLX4 files: the expert cache can use more than the 2 GB that AMD's Windows driver allows in one piece.
+- Tested on a 16 GB NVIDIA card through Vulkan. Not tested on a Radeon card.
 
 ## Two GPUs
 

@@ -1,4 +1,4 @@
-# VoidCore 0.0.63 (early test version)
+# VoidCore 0.0.64 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
@@ -8,16 +8,21 @@ Run local language models, choose a setup for your hardware, and work with files
 
 1. This Windows preview is unsigned. Check the SHA-256 on the [release page](https://github.com/kaanbaba77/VoidCore/releases/latest) before running the installer. Open it to install and start VoidCore.
    On a new NVIDIA install, open **Engines → Updates** and get **llama.cpp · Original** once for the NVIDIA runtime libraries.
-2. Click "Find models" and pick one. A thumbs up marks the version that suits your PC.
-3. Click **Load model**, then chat. Use **Optimize** for a quick check or **Deep test** to compare more placements, drafts and kernels. A deeper search can find faster generation.
+2. Open **Discover** and pick a model. A thumbs up marks the version that suits your PC.
+3. Click **Load model**, then chat. **Find fastest setup** runs a quick speed test. Under **Advanced → Speed tests**, **Thorough** compares more placements, drafts and kernels.
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New since 0.0.59
+## New in 0.0.64
 
-- **Concurrent dense** lets both GPUs work on the same feed-forward layer during generation. It supports compatible quantized dense GGUF models with separate SwiGLU projections. The full model must fit across two supported CUDA GPUs. Find it under **Models → Advanced → How it runs**.
-- The setup page estimates the extra VRAM required. **Session history** shows how many layers shared work and how much memory the extra weights used.
-- **Direct · Accelerated** now plans layer placement around the matching DFlash2 draft for Muse Glimmer 1.5 30B INT4 Q4_K and can adjust the proposal length between 7 and 15 tokens.
+- **New interface.** Each model has one page with Easy, Advanced and Map. Hardware is now under **Settings → This PC**, your own kernels are under **Engines**, and Workspace is called **Code**.
+- **File type** on a model's page switches between GGUF and VLX4, or makes the VLX4 copy. VoidCore suggests it when a model reads from the SSD.
+- **Clear reasons.** If a setup can't run, the page names the setting in the way and offers a button to change it.
+
+## Two GPUs
+
+- **Concurrent dense** lets both GPUs work on the same feed-forward layer during generation. It supports compatible quantized dense GGUF models with separate SwiGLU projections. The full model must fit across two supported CUDA GPUs. Find it under **Advanced → Engine** on the model's page.
+- **Direct · Accelerated** plans layer placement around the matching DFlash2 draft for Muse Glimmer 1.5 30B INT4 Q4_K and can adjust the proposal length between 7 and 15 tokens.
 
 ## Choosing a mode
 
@@ -25,28 +30,28 @@ On an RTX 5070 Ti and a 100 W Tesla V100, Automatic was slightly faster than Con
 
 ## Expert models and VLX4
 
-- **Models → How it runs** lets you try **Direct · Dynamic experts** on supported Qwen4 35B and Qwen3.8 Flash Next setups. It tracks expert reuse to decide which weights to keep in VRAM. It requires a matching DFlash2 draft, a VLX1 expert pack and FP16 KV up to 8K.
+- **Advanced → Engine** lets you try **Direct · Dynamic experts** on supported Qwen4 35B and Qwen3.8 Flash Next setups. It tracks expert reuse to decide which weights to keep in VRAM. It requires a matching DFlash2 draft, a VLX1 expert pack and FP16 KV up to 8K.
 - **Automatic** keeps fixed placement when all experts fit across both GPUs. Dynamic placement needs matching replies and a repeatable local advantage in Thorough testing.
 - **Direct · NemoChonk** is an experimental option for the 95B Nano GGUF with a Q8_0 trunk and MXFP4 experts. It supports greedy text on one or two compatible GPUs. Use **Live experts** for MTP. Live experts was faster in our tests.
-- **Session history** shows expert transfers or cache hits for the new workers. **VLX4** conversions let you choose a destination folder.
+- **Session history** shows expert transfers or cache hits for the new workers. **VLX4** holds the same weights as the GGUF in an order the SSD reads faster. You can choose where it is saved and restore the GGUF later.
 
 The Direct workers for these expert models target NVIDIA SM70 and SM120. Other configurations can keep using the existing engines.
 
 ## Low-memory setups
 
-- **Deep test for low-memory PCs** compares four ways to run eligible mapped models. Choose **Automatic** in Models and click **Deep test** next to **Mapped experts**. VoidCore measures prompt processing and generation, then saves a choice for the current model and hardware. Open **Why this setup?** to see all four results.
-- **Hardware** shows RAM-to-GPU speed, cache activity and transfer decisions for each supported CUDA Live experts device.
+- **Thorough speed tests** compare several ways to run eligible mapped models on low-memory PCs. Keep the engine on **Automatic** and choose **Advanced → Speed tests → Thorough**. VoidCore measures prompt processing and generation, then saves a choice for the current model and hardware. Open **Why this setup?** to see the results.
+- **Settings → This PC** shows RAM-to-GPU speed, cache activity and transfer decisions for each supported CUDA Live experts device.
 - **Session history** includes CPU threads, prompt lookup and storage settings for mapped models.
 
-## Workspace
+## Code
 
-**Workspace** gives you a local coding assistant with a project checklist, staged edits, test results and page previews. Load a compatible model, open a trusted folder, then choose Chat, Plan or Agent. Built-in works without OpenCode. Some specialized engines support ordinary chat only.
+**Code** gives you a local coding assistant with a project checklist, staged edits, test results and page previews. Load a compatible model, open a trusted folder, then choose Ask, Plan or Change. The built-in agent works without OpenCode. Some specialized engines support ordinary chat only.
 
-- **Ask** is the default. In Agent mode, click Ask and choose **Enable Auto** to run supported tests and local HTML previews without repeated prompts. Built-in and managed OpenCode edits still require review.
-- **Verify** is separate. Turn it on to check staged changes and attempt repairs. The agent can test Python and JavaScript and interact with a local HTML page. Use **Load with vision** for screenshot input if a matching projector is available.
-- **OpenCode** lets you choose Desktop, Native or Managed. Desktop keeps your browser and account profile. Native uses an installed CLI and works directly on disk. Managed uses a separate runtime with changes staged for review.
-- **Native Auto** requires separate confirmation after you trust a folder. Commands can run with your Windows account and affect files outside that project. Review permission settings before using it. Other requests still prompt. Leaving Native mode clears Native Auto. Closing the folder or quitting VoidCore clears both Auto choices.
-- **Memory planning** accounts for separate draft buffers. Compatible Live experts sessions can resize their CUDA expert cache while running. Check Hardware for the current placement and free VRAM.
+- **Change** edits a copy, and your files change only when you apply the result. It asks before it runs tests, unless you allow that under its permissions.
+- The agent can test Python and JavaScript and interact with a local HTML page. Turn on **Pictures** for the model if it should look at screenshots.
+- **OpenCode** can be connected in three ways: its desktop app keeps your browser and accounts, its own tools work directly on your files, and Managed OpenCode uses a separate runtime with changes staged for review.
+- Letting OpenCode work without asking needs a separate confirmation. Commands then run with your Windows account and can affect files outside the project. Closing the folder or quitting VoidCore turns this off again.
+- **Memory planning** accounts for separate draft buffers. Compatible Live experts sessions can resize their CUDA expert cache while running. Check **Settings → This PC** for the current placement and free VRAM.
 
 ## Graphics cards
 
@@ -61,7 +66,7 @@ The Direct workers for these expert models target NVIDIA SM70 and SM120. Other c
 
 - **NVIDIA:** open Engines, then Updates, and click Update once to get the original llama.cpp (about 800 MB). It brings NVIDIA's libraries, which VoidCore's
   engine needs too. The driver has to be 528 or newer. Several cards can work together.
-- **AMD** uses the included Vulkan engine. On PCs with both AMD and NVIDIA, unload the model and choose **Hardware → GPU backend → AMD Vulkan** to switch for this session.
+- **AMD** uses the included Vulkan engine. On PCs with both AMD and NVIDIA, unload the model and choose **Settings → This PC → GPU backend → AMD Vulkan** to switch for this session.
   VoidCore's engine for AMD has fewer speedups than the one for NVIDIA, and there are no temperature readings yet. A recent driver
   matters: Adrenalin 26.10.1 or newer for RX 7000 and 9000. AMD and NVIDIA GPUs cannot run one model together.
 - VoidCore's engine needs a processor with AVX2. Most Intel Core processors since 2013 and every Ryzen have it. On older ones
@@ -71,23 +76,23 @@ The Direct workers for these expert models target NVIDIA SM70 and SM120. Other c
 ## Faster loading
 
 - **Automatic** rechecks the available memory and can reuse a matching launch plan.
-- **Prepare** builds an optional compressed output layer in the background for eligible models. You can set a disk budget or cancel preparation and load the original weights.
-- After a failed GGUF launch, **Safe load** tries Original with 2K context, FP16 cache and no draft. Your saved settings stay unchanged.
+- **Files → Prepare for faster loading** builds an optional compressed output layer in the background for eligible models. You can set a disk budget or cancel preparation and load the original weights.
+- After a failed GGUF launch, **Try a safer setup** tries Original with 2K context, FP16 cache and no draft. Your saved settings stay unchanged.
 
 ## Benchmark and Chat
 
-- In **Models**, choose an unloaded GGUF and click **Benchmark**. Compare three fixed prompts against Original. Choose standard, long prompt or sustained generation and optionally measure reload time. **Copy report** includes hardware and timings, without chat text or file paths.
+- On the page of a GGUF that isn't loaded, choose **Advanced → Speed tests → Benchmark**. Compare three fixed prompts against Original. Choose standard, long prompt or sustained generation and optionally measure reload time. **Copy report** includes hardware and timings, without chat text or file paths.
 - Use the document button in **Chat** or drop in UTF-8 text, code, logs, CSV or JSON. The limit is six files and 256 KiB combined per message. Attachments are read-only and use model context. Saved history omits file contents, though answers can quote them.
 - **Find passages** lets you review relevant excerpts from text attachments before sending them. Add a compatible local embedding GGUF with pooling metadata, up to 512 MiB. Search compares CPU and integrated Radeon speeds when available and can run alongside CUDA inference.
-- **Disk prompt cache** is experimental and off by default. It can save up to 1 GiB of unencrypted prompt data, including attachments and connected app requests. Clearing chats leaves the cache intact. Unload the model and use **Settings → Stored prompt data → Clear cache** to remove it.
+- **Disk prompt cache** is experimental and off by default. It can save up to 1 GiB of unencrypted prompt data, including attachments and connected app requests. Clearing chats leaves the cache intact. Unload the model and use **Settings → Chat → Stored prompt data → Clear cache** to remove it.
 
 ## Running a large model with limited memory
 
 On a small NVIDIA GPU, start with **Automatic**, one request, 4K context and **No draft**. Keep the model on a local SSD. **Mapped experts** can run expert weights on the CPU while the GPU handles attention. The adaptive expert cache supports compatible GGUF mixture-of-experts models with an AVX2 processor and a matching engine, either Original b13712 on a single NVIDIA GPU or compatible AMD Stable setups. Other configurations keep their existing loading options.
 
-Deep test compares the adaptive cache with a smaller cache, Windows file caching and a wider SSD read queue. It also checks thread counts and, when supported, spare GPU memory and short prompt lookup. This can take several model reloads. Ordinary loads reuse the saved result when it still applies. Speed depends on available RAM, CPU and storage. A separate draft model stays off for mapped experts.
+A thorough speed test compares the adaptive cache with a smaller cache, Windows file caching and a wider SSD read queue. It also checks thread counts and, when supported, spare GPU memory and short prompt lookup. This can take several model reloads. Ordinary loads reuse the saved result when it still applies. Speed depends on available RAM, CPU and storage. A separate draft model stays off for mapped experts.
 
-Use **Full plan** on Models to inspect the cache limit and storage sample. The first speed estimate is approximate. **Hardware → Memory budgets** lets you leave RAM or VRAM free for other apps.
+Use **Files → Full plan** on the model's page to inspect the cache limit and storage sample. The first speed estimate is approximate. **Settings → This PC → Memory VoidCore may use** lets you leave RAM or VRAM free for other apps.
 
 ## Engines
 
@@ -107,7 +112,7 @@ model and its draft and builds a fast copy, so it needs about 60 to 75 GB on you
 - Models with experts (MoE) can be larger than your graphics memory and RAM together. VoidCore keeps the part that is always in use in
   memory and reads the rest from the SSD when it is needed. What it read stays in free RAM. The page says when that will be slow.
 - Other models use all their weights for every word, so they have to fit in graphics memory and RAM.
-- Automatic decides what goes where. To do it yourself, open Placement on the Models page and set a share for each card, RAM and the SSD.
+- Automatic decides what goes where. To do it yourself, open **Advanced → Placement** on the model's page and set a share for each card, RAM and the SSD.
   On AMD that is not possible for a model that also needs the SSD.
 
 ## Use it in other apps
@@ -126,7 +131,7 @@ model and its draft and builds a fast copy, so it needs about 60 to 75 GB on you
 - VoidCore goes online for model and software downloads and updates. Built-in inference runs locally. Connected applications, external providers and commands can send data off your PC according to their settings.
 - If the window ever closes or flickers while an overlay tool such as RivaTuner runs, exclude `VoidCore.exe` and `msedgewebview2.exe`
   there.
-- Under **Settings → Session history**, expand a session and choose **Copy report**. The most recent 40 summaries share up to 128 KiB. Reports include model names and hardware details and exclude prompts and replies. You can pause recording or clear the summaries.
+- Under **Settings → App → Session history**, expand a session and choose **Copy report**. The most recent 40 summaries share up to 128 KiB. Reports include model names and hardware details and exclude prompts and replies. You can pause recording or clear the summaries.
 - If a configuration is blocked before launch, use **Save report** on Models. Review raw engine logs for personal file paths before sharing.
 
 See the installed licenses folder and the Three.js notices in app/out/browser-libs.

@@ -1,23 +1,23 @@
-# VoidCore 0.0.64 (early test version)
+# VoidCore 0.0.65 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (444 MB)
+**[Download VoidCore-Setup.exe](https://github.com/nvoided/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (488 MB)
 
 ## Start
 
-1. This Windows preview is unsigned. Check the SHA-256 on the [release page](https://github.com/kaanbaba77/VoidCore/releases/latest) before running the installer. Open it to install and start VoidCore.
+1. This Windows preview is unsigned. Check the SHA-256 on the [release page](https://github.com/nvoided/VoidCore/releases/latest) before running the installer. Open it to install and start VoidCore.
    On a new NVIDIA install, open **Engines → Updates** and get **llama.cpp · Original** once for the NVIDIA runtime libraries.
 2. Open **Discover** and pick a model. A thumbs up marks the version that suits your PC.
 3. Click **Load model**, then chat. **Find fastest setup** runs a quick speed test. Under **Advanced → Speed tests**, **Thorough** compares more placements, drafts and kernels.
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.64
+## New in 0.0.65
 
-- **New interface.** Each model has one page with Easy, Advanced and Map. Hardware is now under **Settings → This PC**, your own kernels are under **Engines**, and Workspace is called **Code**.
-- **File type** on a model's page switches between GGUF and VLX4, or makes the VLX4 copy. VoidCore suggests it when a model reads from the SSD.
-- **Clear reasons.** If a setup can't run, the page names the setting in the way and offers a button to change it.
+- **Faster reading of long prompts** when a model streams from the SSD on one RTX 50 card or a Tesla V100.
+- **Safer when RAM runs short**, on the same cards. The model gives RAM back sooner and keeps writing.
+- **Direct for Qwen4 35B** works in other apps through **Connect**, sees pictures and goes up to a 512K context.
 
 ## Two GPUs
 

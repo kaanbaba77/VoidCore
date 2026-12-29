@@ -1,8 +1,8 @@
-# VoidCore 0.0.61 (early test version)
+# VoidCore 0.0.63 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
-**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (373 MB)
+**[Download VoidCore-Setup.exe](https://github.com/kaanbaba77/VoidCore/releases/latest/download/VoidCore-Setup.exe)** (444 MB)
 
 ## Start
 

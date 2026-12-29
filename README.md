@@ -1,4 +1,4 @@
-# VoidCore 0.0.69 (early test version)
+# VoidCore 0.0.70 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
@@ -13,13 +13,11 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.69
+## New in 0.0.70
 
-- Fixed: a VLX4 made from a GGUF in several parts could stop the engine while loading.
-- Fixed: a VLX4 of a model whose experts have different sizes could write wrong text. This affected NVIDIA and AMD cards.
-- If VoidCore says that a VLX4 copy was made by an older version, make it again from the GGUF under **File type**.
-- Strata can be installed under **Engines → Add engine**. Added engines and their settings are shown on the model page.
-- Running downloads are shown in a corner of the window.
+- Fixed a case where a long prompt could produce incorrect text when the GPU cache held fewer experts than one layer needed. This could also affect models with equal-size experts.
+- VoidCore now checks the VLX4 file and the selected reader before loading. Incompatible streaming engines are hidden or flagged during setup.
+- If an older VLX4 copy has an alignment issue, restore the GGUF if needed and make a new VLX4 under **File type**. Copies that load normally need no conversion.
 
 ## Two GPUs
 

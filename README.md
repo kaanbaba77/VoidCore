@@ -1,4 +1,4 @@
-# VoidCore 0.0.70 (early test version)
+# VoidCore 0.0.71 (early test version)
 
 Run local language models, choose a setup for your hardware, and work with files in a project folder.
 
@@ -13,11 +13,27 @@ Run local language models, choose a setup for your hardware, and work with files
 
 You need Windows 10 or 11 (64-bit) and a recent graphics driver. Allow about 4 GB of free space for installation and updates, plus room for models.
 
-## New in 0.0.70
+## New in 0.0.71
 
-- Fixed a case where a long prompt could produce incorrect text when the GPU cache held fewer experts than one layer needed. This could also affect models with equal-size experts.
-- VoidCore now checks the VLX4 file and the selected reader before loading. Incompatible streaming engines are hidden or flagged during setup.
-- If an older VLX4 copy has an alignment issue, restore the GGUF if needed and make a new VLX4 under **File type**. Copies that load normally need no conversion.
+- Switch between **Chat** and **Agent** without starting a new conversation. Reopening an Agent chat restores its messages, tools and paused tasks.
+- Review edits and commands in the conversation. Inspect running tasks, test a page in the shared browser, and edit large project files in sections.
+- Compare models in **Discover** and see newly downloaded compatible drafts in the picker.
+- Use Windows Snap layouts and select text throughout the app.
+
+## Try the built-in coding agent
+
+1. Load a local model that supports tool calls. Open **Chat** and select **Agent** below the message box. You can switch back to Chat in the same conversation. OpenCode is optional. If a specialized engine only supports chat, choose a compatible llama.cpp engine in Models and reload.
+2. Open a new, empty folder you trust. Keep **Ask for approval** selected for your first project. Review each proposed edit or command before accepting.
+3. Try this prompt in Agent.
+
+   > Build a single-file HTML habit tracker that works offline. Let me add a habit, mark it complete, and undo it. Open it in the browser, test those three actions, and tell me what you observed.
+
+4. Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Terminal** or **Background tasks**. Expand a command to inspect its output. For visual feedback, use a vision-capable model with **Pictures** enabled.
+5. Switch to **Chat** and ask how the app works. Switch back to **Agent** to change it.
+
+**Folder access** — Agent works in the selected folder. Accepting an edit writes to the original file. Terminal commands run with your Windows account and can affect files outside that folder. **Bypass permissions** allows edits and commands without individual prompts. Use it only with projects and tools you trust.
+
+**Large files** — Agent can search and edit large UTF-8 project files without attaching them. In Files, use the arrows to move between sections or click the line number to jump. Saving needs temporary disk space for a replacement file.
 
 ## Two GPUs
 
@@ -43,14 +59,6 @@ The Direct workers for these expert models target NVIDIA SM70 and SM120. Other c
 - **Settings → This PC** shows RAM-to-GPU speed, cache activity and transfer decisions for each supported CUDA Live experts device.
 - **Session history** includes CPU threads, prompt lookup and storage settings for mapped models.
 
-## Code
-
-**Code** gives you a local coding assistant with a project checklist, staged edits, test results and page previews. Load a compatible model, open a trusted folder, then choose Ask, Plan or Change. The built-in agent works without OpenCode. Some specialized engines support ordinary chat only.
-
-- **Change** edits a copy, and your files change only when you apply the result. It asks before it runs tests, unless you allow that under its permissions.
-- The agent can test Python and JavaScript and interact with a local HTML page. Turn on **Pictures** for the model if it should look at screenshots.
-- **OpenCode** can be connected in three ways: its desktop app keeps your browser and accounts, its own tools work directly on your files, and Managed OpenCode uses a separate runtime with changes staged for review.
-- Letting OpenCode work without asking needs a separate confirmation. Commands then run with your Windows account and can affect files outside the project. Closing the folder or quitting VoidCore turns this off again.
 - **Memory planning** accounts for separate draft buffers. Compatible Live experts sessions can resize their CUDA expert cache while running. Check **Settings → This PC** for the current placement and free VRAM.
 
 ## Graphics cards
@@ -82,7 +90,7 @@ The Direct workers for these expert models target NVIDIA SM70 and SM120. Other c
 ## Benchmark and Chat
 
 - On the page of a GGUF that isn't loaded, choose **Advanced → Speed tests → Benchmark**. Compare three fixed prompts against Original. Choose standard, long prompt or sustained generation and optionally measure reload time. **Copy report** includes hardware and timings, without chat text or file paths.
-- Use the document button in **Chat** or drop in UTF-8 text, code, logs, CSV or JSON. The limit is six files and 256 KiB combined per message. Attachments are read-only and use model context. Saved history omits file contents, though answers can quote them.
+- Use the document button in **Chat** or drop in UTF-8 text, code, logs, CSV or JSON. Choose **Keep in Chat** for read-only text. This option uses model context and accepts up to six files totaling 256 KiB per message. Trusting the folder instead opens Agent with access to project files. Saved history omits file contents, though answers can quote them.
 - **Find passages** lets you review relevant excerpts from text attachments before sending them. Add a compatible local embedding GGUF with pooling metadata, up to 512 MiB. Search compares CPU and integrated Radeon speeds when available and can run alongside CUDA inference.
 - **Disk prompt cache** is experimental and off by default. It can save up to 1 GiB of unencrypted prompt data, including attachments and connected app requests. Clearing chats leaves the cache intact. Unload the model and use **Settings → Chat → Stored prompt data → Clear cache** to remove it.
 
@@ -103,7 +111,7 @@ VoidCore picks one for each model. You never have to.
   are off.
 - **Original** is llama.cpp as its developers publish it. It runs models that are too new for the other two, and steps in if they fail.
 
-**Direct** is a fourth one, made only for Qwen4 35B A3B. It needs an NVIDIA RTX 50 card or a Tesla V100 with 12 GB or more, about 32 GB of
+**Direct** is a family of specialized workers. The Qwen4 35B A3B setup needs an NVIDIA RTX 50 card or a Tesla V100 with 12 GB or more, about 32 GB of
 RAM and a processor with AVX2. In Discover, choose "Direct · Qwen4" next to Search, pick a model and prepare it. That downloads the
 model and its draft and builds a fast copy, so it needs about 60 to 75 GB on your SSD. Anything else runs on the other engines.
 

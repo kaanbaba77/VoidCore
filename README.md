@@ -6,11 +6,12 @@ Run local language models on Windows. Download a model, let VoidCore fit it to y
 
 Windows 10 or 11 · Early preview · NVIDIA, AMD Vulkan or CPU
 
-## What's new in [0.0.88](https://github.com/nvoided/VoidCore/releases/tag/v0.0.88)
+## What's new in [0.0.100](https://github.com/nvoided/VoidCore/releases/tag/v0.0.100)
 
-- **Several chats, one folder.** Click **+** beside a folder in the sidebar. Give one chat a bug to investigate and another a feature to build. Each keeps its own history, tasks, pending edits and Undo records.
-- **Performance Inspector.** Click the pulse icon in Chat to see how long the first token took, how fast the model processed your prompt and how fast it generated the reply.
-- **One composer for Chat and Agent.** Click the model name to adjust thinking effort or choose another model. Watch context usage update as the model writes.
+- **A faster browser for project previews.** Games and web apps can use the GPU. Turn off **Browser hardware acceleration** in **Settings → App** if you need that memory for a local model. Reopen the tab to apply the change.
+- **A quieter conversation.** When the agent finishes, the final answer stays visible. Expand **Activity** to review earlier updates, commands, browser actions and failures.
+- **Separate models for Main and Side.** Pick a model for the main task, then use **+ → Side chat** for a second opinion or a proposed change in the same project.
+- **Optional cloud connections.** Use an eligible ChatGPT plan or choose API models from OpenRouter, OpenAI and Anthropic. Local models still work without a cloud account.
 
 ## Run your first model
 
@@ -21,11 +22,11 @@ Windows 10 or 11 · Early preview · NVIDIA, AMD Vulkan or CPU
 
 ## Try the coding agent
 
-Load a model that supports tool calls, open **Chat**, select **Agent** and choose an empty folder you trust. Keep **Ask for approval** on for your first project. The built-in agent works without OpenCode. If your engine only supports chat, switch to a compatible llama.cpp engine in **Models** and reload.
+Load a model that supports tool calls, open **Chat**, select **Agent** and choose an empty folder you trust. Keep **Ask first** on for your first project. The built-in agent works without OpenCode. If your engine only supports chat, switch to a compatible llama.cpp engine in **Models** and reload.
 
 > Build a single-file HTML habit tracker that works offline. Let me add a habit, mark it complete, and undo it. Open it in the browser, try all three actions, and tell me what you observed.
 
-Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Terminal** or **Background tasks**. Expand a command to see its output. For visual feedback, use a vision-capable model with **Pictures** enabled.
+Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Terminal** or **Background tasks**. Expand a command to see its output. For visual feedback, use a vision-capable model with **Vision** enabled.
 
 | To do this | In VoidCore |
 | --- | --- |
@@ -38,10 +39,10 @@ Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Term
 | Connect a tool | Open **Connect → MCP servers → Add server**. You can enable or disable individual servers. |
 
 **How folder access works**  
-Chats share the original files on disk. A saved change is visible to every chat in the folder. Unsent drafts stay in memory while the window is open. Agent can search and edit large UTF-8 files in sections without attaching them manually.
+Chats share the original files on disk. A saved change is visible to every chat in the folder. To keep unsent drafts across restarts, turn on **Settings → Chat → Restore unsent prompts**. Agent can search and edit large UTF-8 files in sections without attaching them manually.
 
 **Before enabling Bypass permissions**  
-Commands run as your Windows user and can affect files outside the project. **Bypass permissions** lets the agent write files and run commands without individual prompts. Use it only with folders and tools you trust.
+Commands run as your Windows user and can affect files outside the project. **Bypass permissions** lets the agent write files and run commands without individual prompts. Supported dependency installs still ask for approval. Use Bypass only with folders and tools you trust.
 
 ## Understand performance
 
@@ -135,6 +136,12 @@ For supported CUDA **Live experts** sessions, the GPU cache can resize while run
 
 </details>
 
+## Cloud models and external agents
+
+In **Connect → Cloud models**, connect a provider and choose which models to show in the composer. For API models, set both a monthly and a per-turn spending limit. These limits start at zero and use local cost estimates. Check your provider for actual charges. Subscription usage is separate.
+
+In **Connect → External support**, connect a separately installed Codex or Antigravity CLI. These agents use their own tools and permissions in your trusted folder. Back up your work before starting. VoidCore Undo does not cover edits made by external tools.
+
 ## Use VoidCore with other apps
 
 Open **Connect** to get a local address for the loaded model. **Connection setup** can add VoidCore to OpenCode while keeping your default model and title provider. Supported setups can serve one, two or four requests at a time. Vision models need a compatible vision file, which VoidCore can help you find.
@@ -143,7 +150,8 @@ Open **Connect** to get a local address for the loaded model. **Connection setup
 
 - VoidCore checks GitHub for updates daily by default. You choose when to install an update and can turn checks off in Settings.
 - VoidCore stores its profile under `%LOCALAPPDATA%\VoidCore`. Uninstalling the app leaves downloaded models in place.
-- Inference runs locally. Downloads, web browsing, connected applications, external providers, MCP servers and commands can use the network.
+- Local models run on your PC. Choosing a cloud model or external agent can send prompts, conversation history, project context and tool results to the provider. Sharing screenshots of browser tabs with ChatGPT is off by default.
+- Downloads, web browsing, connected applications, MCP servers and commands can also use the network.
 - If an overlay causes flickering or closes the window, try excluding `VoidCore.exe` and `msedgewebview2.exe` from the overlay.
 
 **[Report a problem](https://github.com/nvoided/VoidCore/issues/new)** with the VoidCore version, model, quantization, hardware and steps to reproduce it. For speed issues, use **Performance Inspector → Save report**. The report omits chat text, file paths, model names and GPU identifiers, so include the model and GPU names separately. For a blocked launch, use **Save report** on the model page. For earlier runs, open **Settings → App → Session history** and choose **Copy report**. Review any raw logs before sharing them.

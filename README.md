@@ -6,12 +6,13 @@ Run local language models on Windows. Download a model, let VoidCore fit it to y
 
 Windows 10 or 11 · Early preview · NVIDIA, AMD Vulkan or CPU
 
-## What's new in [0.0.100](https://github.com/nvoided/VoidCore/releases/tag/v0.0.100)
+## What's new in [0.0.103](https://github.com/nvoided/VoidCore/releases/tag/v0.0.103)
 
-- **A faster browser for project previews.** Games and web apps can use the GPU. Turn off **Browser hardware acceleration** in **Settings → App** if you need that memory for a local model. Reopen the tab to apply the change.
-- **A quieter conversation.** When the agent finishes, the final answer stays visible. Expand **Activity** to review earlier updates, commands, browser actions and failures.
-- **Separate models for Main and Side.** Pick a model for the main task, then use **+ → Side chat** for a second opinion or a proposed change in the same project.
-- **Optional cloud connections.** Use an eligible ChatGPT plan or choose API models from OpenRouter, OpenAI and Anthropic. Local models still work without a cloud account.
+- **Follow subagents live.** Open **Subagents** with **Ctrl+Shift+U**. Select a helper to see its assignment, messages, available thinking and tool results. Stop one helper while the others continue.
+- **Work across folders.** Create a named project with **Projects → +**. Add source folders, choose their permissions and start a chat in a writable folder. Chats are grouped by their working folder.
+- **Pick up where you left off.** Pin or archive conversations, search a project and recover unsent text when enabled. The agent can keep a checklist above the prompt as it works.
+- **Read Markdown and math.** View tables, code and equations in replies. Open a Markdown file in **Files** and choose **Preview**.
+- **Tune local models.** Open **Models → Advanced → Manual tuning** to adjust supported settings. Review memory warnings before loading and compare the requested and actual setup in **Performance Inspector**.
 
 ## Run your first model
 
@@ -33,13 +34,17 @@ Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Term
 | Correct a running task | Send a message when **Steer** is available. Use **Queue next** for a separate follow-up. |
 | Watch the agent test a page | Turn on **Follow agent**. In offline previews you can pause, step forward or capture four frames. |
 | Resume another task in the same folder | Select the chat under the folder name. Finish or stop the active task and running terminal commands before switching. |
-| Find an earlier decision | Click search beside **Recent chats** and choose **This chat**, **This project** or **All chats**. |
+| Find an earlier decision | Select **… → Search project chats** beside a project to search its saved messages. |
 | Keep a project instruction handy | Right-click a message, review the note and pin it to the project. Automatic compaction keeps recent messages and pins in context while saved history stays searchable. |
 | Add a skill | Open **Connect → Skills**. Preview a local `SKILL.md`, folder or public GitHub pack. Enable the skills you want and type `/` in Agent to use them. |
 | Connect a tool | Open **Connect → MCP servers → Add server**. You can enable or disable individual servers. |
 
+**Delegate part of a task**
+
+In Agent mode, start a message with `/subagents` to allow helpers for one turn. For ongoing delegation, select **Ultra** in the thinking menu. Choose up to three read-only helpers and mix local and cloud models. Local helpers share the loaded model. Cloud calls can use credits or subscription allowance. The main agent receives the findings and handles edits.
+
 **How folder access works**  
-Chats share the original files on disk. A saved change is visible to every chat in the folder. To keep unsent drafts across restarts, turn on **Settings → Chat → Restore unsent prompts**. Agent can search and edit large UTF-8 files in sections without attaching them manually.
+Chats share the original files on disk. Additional folders start read-only. While a folder is read-only, VoidCore disables unrestricted agent commands, MCP tools and external agents. Your own Terminal still runs as your Windows user. A saved change is visible to every chat in the folder. To keep unsent drafts across restarts, turn on **Settings → Chat → Restore unsent prompts**. Agent can search and edit large UTF-8 files in sections without attaching them manually.
 
 **Before enabling Bypass permissions**  
 Commands run as your Windows user and can affect files outside the project. **Bypass permissions** lets the agent write files and run commands without individual prompts. Supported dependency installs still ask for approval. Use Bypass only with folders and tools you trust.

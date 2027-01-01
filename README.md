@@ -6,24 +6,22 @@ Run local language models on Windows. Download a model, let VoidCore fit it to y
 
 Windows 10 or 11 · Early preview · NVIDIA, AMD Vulkan or CPU
 
-## What's new in [0.0.103](https://github.com/nvoided/VoidCore/releases/tag/v0.0.103)
+## What's new in [0.0.104](https://github.com/nvoided/VoidCore/releases/tag/v0.0.104)
 
-- **Follow subagents live.** Open **Subagents** with **Ctrl+Shift+U**. Select a helper to see its assignment, messages, available thinking and tool results. Stop one helper while the others continue.
-- **Work across folders.** Create a named project with **Projects → +**. Add source folders, choose their permissions and start a chat in a writable folder. Chats are grouped by their working folder.
-- **Pick up where you left off.** Pin or archive conversations, search a project and recover unsent text when enabled. The agent can keep a checklist above the prompt as it works.
-- **Read Markdown and math.** View tables, code and equations in replies. Open a Markdown file in **Files** and choose **Preview**.
-- **Tune local models.** Open **Models → Advanced → Manual tuning** to adjust supported settings. Review memory warnings before loading and compare the requested and actual setup in **Performance Inspector**.
+- **Choose the agent’s access.** Open **Ask first** beside the Agent prompt to select **Read only**, **Project** or **Full PC**. Choose separately when VoidCore should ask before acting.
+- **Run isolated commands.** Project mode uses a temporary copy for commands. Use the file tools to keep edits or choose Full PC for live builds and installed tools.
+- **Start a chat faster.** **New chat** is at the top of the sidebar. Use **Ctrl+N** for a blank conversation, **+** beside a project for a project chat, or **Recents** to return to a conversation.
 
 ## Run your first model
 
 1. **Install VoidCore.** The preview installer is unsigned. Compare its SHA-256 with the checksum on the [latest release](https://github.com/nvoided/VoidCore/releases/latest) before running it. Allow about 4 GB for installation and updates, plus space for models.
 2. **Set up your hardware.** On a new NVIDIA install, open **Engines → Updates** and download **llama.cpp · Original** once. It supplies the NVIDIA runtime libraries. The AMD Vulkan engine comes with VoidCore.
 3. **Choose a model.** Search **Discover** or paste a Hugging Face link. A thumbs-up marks a recommended version for your PC. You can also add a GGUF file you already have.
-4. **Start chatting.** In **Models**, leave the engine on **Automatic** and click **Load model**. Open **Chat** and send a message. Once the model and required runtime are installed, you can run inference offline.
+4. **Start chatting.** In **Models**, leave the engine on **Automatic** and click **Load model**. Select **New chat** and send a message. Once the model and required runtime are installed, you can run inference offline.
 
 ## Try the coding agent
 
-Load a model that supports tool calls, open **Chat**, select **Agent** and choose an empty folder you trust. Keep **Ask first** on for your first project. The built-in agent works without OpenCode. If your engine only supports chat, switch to a compatible llama.cpp engine in **Models** and reload.
+Load a model that supports tool calls, open **New chat**, switch to **Agent** and choose an empty folder you trust. Keep **Ask first** on for your first project. The built-in agent works without OpenCode. If your engine only supports chat, switch to a compatible llama.cpp engine in **Models** and reload.
 
 > Build a single-file HTML habit tracker that works offline. Let me add a habit, mark it complete, and undo it. Open it in the browser, try all three actions, and tell me what you observed.
 
@@ -37,17 +35,27 @@ Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Term
 | Find an earlier decision | Select **… → Search project chats** beside a project to search its saved messages. |
 | Keep a project instruction handy | Right-click a message, review the note and pin it to the project. Automatic compaction keeps recent messages and pins in context while saved history stays searchable. |
 | Add a skill | Open **Connect → Skills**. Preview a local `SKILL.md`, folder or public GitHub pack. Enable the skills you want and type `/` in Agent to use them. |
-| Connect a tool | Open **Connect → MCP servers → Add server**. You can enable or disable individual servers. |
+| Connect a tool | Open **Connect → MCP servers → Add server**. Enable individual servers here. Using them in Agent requires Full PC access. |
 
 **Delegate part of a task**
 
-In Agent mode, start a message with `/subagents` to allow helpers for one turn. For ongoing delegation, select **Ultra** in the thinking menu. Choose up to three read-only helpers and mix local and cloud models. Local helpers share the loaded model. Cloud calls can use credits or subscription allowance. The main agent receives the findings and handles edits.
+In Agent mode, start a message with `/subagents` to allow helpers for one turn. For ongoing delegation, select **Ultra** in the thinking menu. Choose up to three read-only helpers and mix local and cloud models. Local helpers share the loaded model. Cloud calls can use credits or subscription allowance. The main agent receives the findings and handles edits. Use **Ctrl+Shift+U** to follow a helper live or stop it individually.
 
-**How folder access works**  
-Chats share the original files on disk. Additional folders start read-only. While a folder is read-only, VoidCore disables unrestricted agent commands, MCP tools and external agents. Your own Terminal still runs as your Windows user. A saved change is visible to every chat in the folder. To keep unsent drafts across restarts, turn on **Settings → Chat → Restore unsent prompts**. Agent can search and edit large UTF-8 files in sections without attaching them manually.
+### Agent permissions
 
-**Before enabling Bypass permissions**  
-Commands run as your Windows user and can affect files outside the project. **Bypass permissions** lets the agent write files and run commands without individual prompts. Supported dependency installs still ask for approval. Use Bypass only with folders and tools you trust.
+| Access | What the agent can do |
+| --- | --- |
+| **Read only** | Inspect project files and answer questions. Edits, commands and previews are off. |
+| **Project** (default) | Save file edits in writable folders. Run commands offline in a Windows AppContainer on a temporary copy of eligible project text. Preview local HTML offline. |
+| **Full PC** | Run PowerShell as your Windows user, including outside the project. Use live builds, package installs, MCP tools, live websites and external agents. Commands and external edits are outside VoidCore Undo. |
+
+**Project commands** use Windows cmd and bundled Python. The text copy has a 16 MiB budget and commands have a 25-second limit. Changes made by commands are discarded. Files saved through VoidCore’s file tools change the originals shared by all chats using that folder.
+
+**Ask first** lets you review edits and commands in chat. You can also allow tests and previews or select **Bypass permissions** to skip routine prompts within the chosen scope. Full PC with Bypass requires separate confirmation. Changing access resets approvals. Recognized dependency installs still ask.
+
+**Full PC** requires a trusted project with no pending edits or read-only folders. Additional folders start read-only. While any folder is read-only, agent shell commands are disabled. The built-in isolated tests and offline previews remain available in Project mode. Commands you type in Terminal always run with your Windows account.
+
+Select **Settings → Chat → Restore unsent prompts** to recover unsent text after restarting. The agent can search and edit large UTF-8 files in sections without attaching them manually.
 
 ## Understand performance
 
@@ -145,7 +153,7 @@ For supported CUDA **Live experts** sessions, the GPU cache can resize while run
 
 In **Connect → Cloud models**, connect a provider and choose which models to show in the composer. For API models, set both a monthly and a per-turn spending limit. These limits start at zero and use local cost estimates. Check your provider for actual charges. Subscription usage is separate.
 
-In **Connect → External support**, connect a separately installed Codex or Antigravity CLI. These agents use their own tools and permissions in your trusted folder. Back up your work before starting. VoidCore Undo does not cover edits made by external tools.
+In **Connect → External support**, connect a separately installed Codex or Antigravity CLI. These agents require Full PC access and use their own tools and permissions in your trusted folder. Back up your work before starting. VoidCore Undo does not cover edits made by external tools.
 
 ## Use VoidCore with other apps
 

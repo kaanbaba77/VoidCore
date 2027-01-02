@@ -6,11 +6,11 @@ Run local language models on Windows. Download a model, let VoidCore fit it to y
 
 Windows 10 or 11 · Early preview · NVIDIA, AMD Vulkan or CPU
 
-## What's new in [0.0.104](https://github.com/nvoided/VoidCore/releases/tag/v0.0.104)
+## What's new in [0.0.106](https://github.com/nvoided/VoidCore/releases/tag/v0.0.106)
 
-- **Choose the agent’s access.** Open **Ask first** beside the Agent prompt to select **Read only**, **Project** or **Full PC**. Choose separately when VoidCore should ask before acting.
-- **Run isolated commands.** Project mode uses a temporary copy for commands. Use the file tools to keep edits or choose Full PC for live builds and installed tools.
-- **Start a chat faster.** **New chat** is at the top of the sidebar. Use **Ctrl+N** for a blank conversation, **+** beside a project for a project chat, or **Recents** to return to a conversation.
+- **Follow up with a subagent.** Reopen recent helper conversations in a saved project chat. Give each editing helper a separate file and review the proposed changes together.
+- **Read long conversations more easily.** Chat and Agent share a cleaner layout. Expand **Worked for…** to inspect tool calls and retries. Code block headers now stay on one line across local and cloud models.
+- **Choose which commands to see.** Terminal shows your commands in order. Select **Agent runs** to include the model’s commands.
 
 ## Run your first model
 
@@ -25,7 +25,7 @@ Load a model that supports tool calls, open **New chat**, switch to **Agent** an
 
 > Build a single-file HTML habit tracker that works offline. Let me add a habit, mark it complete, and undo it. Open it in the browser, try all three actions, and tell me what you observed.
 
-Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Terminal** or **Background tasks**. Expand a command to see its output. For visual feedback, use a vision-capable model with **Vision** enabled.
+Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Terminal**, **Subagents** or **Background tasks**. Expand a background task to see its output. For visual feedback, use a vision-capable model with **Vision** enabled.
 
 | To do this | In VoidCore |
 | --- | --- |
@@ -39,7 +39,11 @@ Use **+** in the right panel to open **Browser**, **Files**, **Changes**, **Term
 
 **Delegate part of a task**
 
-In Agent mode, start a message with `/subagents` to allow helpers for one turn. For ongoing delegation, select **Ultra** in the thinking menu. Choose up to three read-only helpers and mix local and cloud models. Local helpers share the loaded model. Cloud calls can use credits or subscription allowance. The main agent receives the findings and handles edits. Use **Ctrl+Shift+U** to follow a helper live or stop it individually.
+In Agent mode, start a message with `/subagents` to allow helpers for one turn. For ongoing delegation, select **Ultra** in the thinking menu. Choose up to three helpers and mix local and cloud models. Local helpers share the loaded model. Cloud calls can use credits or subscription allowance.
+
+Open **Subagents** with **Ctrl+Shift+U**. Select a helper to watch its progress, steer it, stop it or send a follow-up. When saved chats are enabled, you can return to recent helper conversations in the same project chat. Follow-ups require the original model.
+
+Helpers start with read-only access. Each editing helper can propose changes to one distinct text file. The main agent collects the proposals for the usual approval and Undo flow. VoidCore checks for intervening edits before applying a batch. This coordination covers the built-in file tools. Other programs and Full PC commands can change files independently.
 
 ### Agent permissions
 
